@@ -1,0 +1,21 @@
+\# Build directories
+build/
+install/
+log/
+
+# Log data (too large for git)
+logs/run_*/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Backup files
+*~
+*.bak
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db

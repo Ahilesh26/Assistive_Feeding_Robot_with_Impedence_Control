@@ -1,0 +1,131 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="feeding_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"></plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"></plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"></plugin>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"></plugin>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane><normal>0 0 1</normal></plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane><normal>0 0 1</normal><size>100 100</size></plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="side_table">
+      <static>true</static>
+      <pose>0.35 0.60 0.0 0 0 0</pose>
+      <link name="table_link">
+        <visual name="top">
+          <pose>0 0 0.40 0 0 0</pose>
+          <geometry><box><size>0.30 0.25 0.02</size></box></geometry>
+          <material>
+            <ambient>0.6 0.4 0.2 1</ambient>
+            <diffuse>0.6 0.4 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="plate">
+      <static>true</static>
+      <pose>0.35 0.58 0.42 0 0 0</pose>
+      <link name="plate_link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.10</radius><length>0.02</length></cylinder></geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="food">
+      <static>true</static>
+      <pose>0.35 0.58 0.44 0 0 0</pose>
+      <link name="food_link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.025</radius></sphere></geometry>
+          <material>
+            <ambient>0.8 0.6 0.2 1</ambient>
+            <diffuse>0.8 0.6 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="person">
+      <static>true</static>
+      <pose>0.72 0.0 0.25 0 0 3.14159</pose>
+      <link name="torso">
+        <visual name="torso">
+          <pose>0 0 0.30 0 0 0</pose>
+          <geometry><box><size>0.18 0.32 0.40</size></box></geometry>
+          <material>
+            <ambient>0.3 0.5 0.8 1</ambient>
+            <diffuse>0.3 0.5 0.8 1</diffuse>
+          </material>
+        </visual>
+        <visual name="head">
+          <pose>0 0 0.58 0 0 0</pose>
+          <geometry><sphere><radius>0.11</radius></sphere></geometry>
+          <material>
+            <ambient>0.9 0.7 0.6 1</ambient>
+            <diffuse>0.9 0.7 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="chair">
+      <static>true</static>
+      <pose>0.77 0.0 0.0 0 0 3.14159</pose>
+      <link name="chair_link">
+        <visual name="seat">
+          <pose>0 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.38 0.38 0.05</size></box></geometry>
+          <material>
+            <ambient>0.4 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.2 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>-0.17 0 0.48 0 0 0</pose>
+          <geometry><box><size>0.05 0.38 0.45</size></box></geometry>
+          <material>
+            <ambient>0.4 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.2 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
+

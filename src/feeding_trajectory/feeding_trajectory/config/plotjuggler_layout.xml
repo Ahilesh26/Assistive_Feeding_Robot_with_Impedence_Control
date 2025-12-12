@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<root>
+ <tabbed_widget parent="main_window" name="Main Window">
+  <Tab tab_name="Feeding Dashboard" containers="1">
+   <Container>
+    <DockSplitter orientation="-" count="3" sizes="0.33;0.33;0.34">
+     <DockSplitter orientation="|" count="1" sizes="1">
+      <DockArea name="Joint Positions">
+       <plot mode="TimeSeries">
+        <range top="3.14" bottom="-3.14" left="0.0" right="10.0"/>
+        <limitY/>
+        <curve name="/joint_states/position[0]" color="#1f77b4"/>
+        <curve name="/joint_states/position[1]" color="#ff7f0e"/>
+        <curve name="/joint_states/position[2]" color="#2ca02c"/>
+       </plot>
+      </DockArea>
+     </DockSplitter>
+     <DockSplitter orientation="|" count="1" sizes="1">
+      <DockArea name="Virtual Forces (Safety)">
+       <plot mode="TimeSeries">
+        <range top="10.0" bottom="-10.0" left="0.0" right="10.0"/>
+        <limitY/>
+        <curve name="/feeding/virtual_force/wrench/force/x" color="#d62728"/>
+        <curve name="/feeding/virtual_force/wrench/force/y" color="#9467bd"/>
+        <curve name="/feeding/virtual_force/wrench/force/z" color="#8c564b"/>
+       </plot>
+      </DockArea>
+     </DockSplitter>
+     <DockSplitter orientation="|" count="1" sizes="1">
+      <DockArea name="Compliance Scale (1.0=Stiff, 0.1=Soft)">
+       <plot mode="TimeSeries">
+        <range top="1.1" bottom="0.0" left="0.0" right="10.0"/>
+        <limitY/>
+        <curve name="/feeding/stiffness/data[0]" color="#bcbd22"/>
+       </plot>
+      </DockArea>
+     </DockSplitter>
+    </DockSplitter>
+   </Container>
+  </Tab>
+ </tabbed_widget>
+ <live_source_limit>60</live_source_limit>
+</root>
